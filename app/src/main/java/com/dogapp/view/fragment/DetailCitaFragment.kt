@@ -17,7 +17,9 @@ import com.dogapp.databinding.FragmentDetailCitaBinding
 import com.dogapp.model.Cita
 import com.dogapp.viewmodel.CitaViewModel
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class DetailCitaFragment : Fragment() {
     private lateinit var binding: FragmentDetailCitaBinding
     private val citaViewModel: CitaViewModel by viewModels()

@@ -12,4 +12,8 @@
     <color name="fab_pink_inactivo">#66F05861</color>
     <color name="fab_azul">#FF1A365D</color>
     <color name="fondo_pantalla">#FFF5F5F7</color>
+    <color name="azul_splash">#FF0D1B3D</color>
+    <color name="naranja">#FFFB8C00</color>
+    <color name="naranja_inactivo">#66FB8C00</color>
+    <color name="blanco_suave">#99FFFFFF</color>
 </resources>

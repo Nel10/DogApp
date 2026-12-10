@@ -16,7 +16,9 @@ import com.dogapp.databinding.FragmentEditCitaBinding
 import com.dogapp.model.Cita
 import com.dogapp.model.Raza
 import com.dogapp.viewmodel.CitaViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class EditCitaFragment : Fragment() {
     private lateinit var binding: FragmentEditCitaBinding
     private val citaViewModel: CitaViewModel by viewModels()
