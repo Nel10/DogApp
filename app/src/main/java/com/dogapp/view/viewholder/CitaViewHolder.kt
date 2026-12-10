@@ -16,7 +16,7 @@ class CitaViewHolder(binding: ItemCitaBinding, navController: NavController) :
     fun setItemCita(cita: Cita) {
         bindingItem.tvNombre.text = cita.nombreMascota
         bindingItem.tvSintoma.text = cita.sintoma
-        bindingItem.tvTurno.text = "# ${cita.id}"
+        bindingItem.tvTurno.text = "# ${cita.turno}"
 
         if (cita.imagen.isNotEmpty()) {
             Glide.with(bindingItem.ivMascota.context)

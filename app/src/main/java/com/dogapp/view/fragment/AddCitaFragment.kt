@@ -135,8 +135,8 @@ class AddCitaFragment : Fragment() {
 
     private fun observerMensaje() {
         citaViewModel.mensaje.observe(viewLifecycleOwner) { mensaje ->
-            if (mensaje.isNotEmpty()) {
-                Toast.makeText(context, mensaje, Toast.LENGTH_SHORT).show()
+            if (mensaje != 0) {
+                Toast.makeText(context, getString(mensaje), Toast.LENGTH_SHORT).show()
                 binding.btnGuardarCita.isEnabled = true
             }
         }

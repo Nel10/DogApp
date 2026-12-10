@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -48,7 +49,16 @@ class HomeFragment : Fragment() {
 
     private fun observadorViewModel() {
         observerListCitas()
+        observerMensaje()
         observerProgress()
+    }
+
+    private fun observerMensaje() {
+        citaViewModel.mensaje.observe(viewLifecycleOwner) { mensaje ->
+            if (mensaje != 0) {
+                Toast.makeText(context, getString(mensaje), Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
     private fun observerListCitas() {

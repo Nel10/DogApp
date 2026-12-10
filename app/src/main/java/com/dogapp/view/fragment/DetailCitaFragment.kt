@@ -45,7 +45,7 @@ class DetailCitaFragment : Fragment() {
         val receivedBundle = arguments
         receivedCita = receivedBundle?.getSerializable("cita") as Cita
         binding.tvTitulo.text = receivedCita.nombreMascota
-        binding.tvTurno.text = "#${receivedCita.id}"
+        binding.tvTurno.text = "#${receivedCita.turno}"
         binding.tvRaza.text = receivedCita.raza
         binding.tvSintoma.text = receivedCita.sintoma
         binding.tvPropietario.text = getString(R.string.propietario_valor, receivedCita.nombrePropietario)
@@ -113,8 +113,8 @@ class DetailCitaFragment : Fragment() {
 
     private fun observerMensaje() {
         citaViewModel.mensaje.observe(viewLifecycleOwner) { mensaje ->
-            if (mensaje.isNotEmpty()) {
-                Toast.makeText(context, mensaje, Toast.LENGTH_SHORT).show()
+            if (mensaje != 0) {
+                Toast.makeText(context, getString(mensaje), Toast.LENGTH_SHORT).show()
                 binding.fbeliminar.isEnabled = true
             }
         }

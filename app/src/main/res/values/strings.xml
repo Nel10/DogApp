@@ -23,6 +23,7 @@
     <string name="confirmar_eliminar">¿Seguro que deseas eliminar esta cita?</string>
     <string name="propietario_valor">Propietario: %1$s</string>
     <string name="telefono_valor">Teléfono: %1$s</string>
+    <string name="error_listar">No se pudieron cargar las citas</string>
     <string name="error_editar">No se pudo editar la cita</string>
     <string name="error_eliminar">No se pudo eliminar la cita</string>
     <string-array name="sintomas_lista">

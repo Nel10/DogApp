@@ -2,6 +2,8 @@ package com.dogapp.di
 
 import com.dogapp.repository.AuthRepository
 import com.dogapp.repository.AuthRepositoryImpl
+import com.dogapp.repository.CitaRepository
+import com.dogapp.repository.CitaRepositoryImpl
 import com.dogapp.webservice.ApiService
 import com.dogapp.webservice.ApiUtils
 import com.google.firebase.auth.FirebaseAuth
@@ -27,6 +29,13 @@ object AppModule {
     @Provides
     @Singleton
     fun provideApiService(): ApiService = ApiUtils.getApiService()
+
+    @Provides
+    @Singleton
+    fun provideCitaRepository(
+        firestore: FirebaseFirestore,
+        apiService: ApiService
+    ): CitaRepository = CitaRepositoryImpl(firestore, apiService)
 
     @Provides
     @Singleton
