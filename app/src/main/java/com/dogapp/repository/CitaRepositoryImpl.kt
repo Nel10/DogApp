@@ -20,8 +20,15 @@ class CitaRepositoryImpl(
 
     override suspend fun saveCita(cita: Cita) {
         withContext(Dispatchers.IO) {
-            citas.add(cita.aMapa()).await()
+            val turno = siguienteTurno()
+            citas.add(cita.copy(turno = turno).aMapa()).await()
         }
+    }
+
+    private suspend fun siguienteTurno(): Long {
+        val ultima = citas.orderBy("turno", Query.Direction.DESCENDING).limit(1).get().await()
+        val turnoMayor = ultima.documents.firstOrNull()?.getLong("turno") ?: 0
+        return turnoMayor + 1
     }
 
     override suspend fun getListCita(): MutableList<Cita> {
