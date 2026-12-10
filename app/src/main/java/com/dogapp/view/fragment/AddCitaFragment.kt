@@ -15,6 +15,7 @@ import com.dogapp.R
 import com.dogapp.databinding.FragmentAddCitaBinding
 import com.dogapp.model.Cita
 import com.dogapp.model.Raza
+import com.dogapp.utils.ajustarBarras
 import com.dogapp.viewmodel.CitaViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -40,6 +41,7 @@ class AddCitaFragment : Fragment() {
     }
 
     private fun controladores() {
+        ajustarBarras(binding.root, binding.header, binding.scrollFormulario)
         val sintomas = resources.getStringArray(R.array.sintomas_lista).toList()
         val adapterSintomas = ArrayAdapter(
             requireContext(),

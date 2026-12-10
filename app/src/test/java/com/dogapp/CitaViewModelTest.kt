@@ -106,6 +106,73 @@ class CitaViewModelTest {
     }
 
     @Test
+    fun eliminarCita_exitoso_borraLaCitaYPublicaCitaEliminada() = runTest(dispatcher) {
+        val cita = listaCitas[0]
+
+        viewModel.eliminarCita(cita)
+        advanceUntilIdle()
+
+        verify(citaRepository).deleteCita(cita)
+        assertEquals(true, viewModel.citaEliminada.value)
+        assertEquals(false, viewModel.progressState.value)
+        assertNull(viewModel.mensaje.value)
+    }
+
+    @Test
+    fun eliminarCita_conError_publicaMensajeYNoMarcaEliminada() = runTest(dispatcher) {
+        val cita = listaCitas[0]
+        whenever(citaRepository.deleteCita(cita)).doThrow(RuntimeException("sin red"))
+
+        viewModel.eliminarCita(cita)
+        advanceUntilIdle()
+
+        assertNull(viewModel.citaEliminada.value)
+        assertEquals(R.string.error_eliminar, viewModel.mensaje.value)
+        assertEquals(false, viewModel.progressState.value)
+    }
+
+    @Test
+    fun actualizarCita_exitoso_actualizaConNuevaImagenYConservaIdYTurno() = runTest(dispatcher) {
+        val cita = listaCitas[1].copy(raza = "husky", sintoma = "Tiene pulgas")
+        whenever(citaRepository.getImagenRaza("husky")).thenReturn("https://dog.ceo/husky.jpg")
+
+        viewModel.actualizarCita(cita, "husky")
+        advanceUntilIdle()
+
+        verify(citaRepository).updateCita(cita.copy(imagen = "https://dog.ceo/husky.jpg"))
+        assertEquals("b2", cita.id)
+        assertEquals(2L, cita.turno)
+        assertEquals(true, viewModel.citaActualizada.value)
+        assertEquals(false, viewModel.progressState.value)
+    }
+
+    @Test
+    fun actualizarCita_sinImagen_noActualizaYPublicaMensajeDeError() = runTest(dispatcher) {
+        val cita = listaCitas[1]
+        whenever(citaRepository.getImagenRaza("husky")).doThrow(IllegalStateException("sin imagen"))
+
+        viewModel.actualizarCita(cita, "husky")
+        advanceUntilIdle()
+
+        verify(citaRepository, never()).updateCita(any())
+        assertNull(viewModel.citaActualizada.value)
+        assertEquals(R.string.error_editar, viewModel.mensaje.value)
+    }
+
+    @Test
+    fun actualizarCita_siFallaFirestore_publicaMensajeDeError() = runTest(dispatcher) {
+        val cita = listaCitas[1]
+        whenever(citaRepository.getImagenRaza("husky")).thenReturn("https://dog.ceo/husky.jpg")
+        whenever(citaRepository.updateCita(any())).doThrow(RuntimeException("sin permiso"))
+
+        viewModel.actualizarCita(cita, "husky")
+        advanceUntilIdle()
+
+        assertNull(viewModel.citaActualizada.value)
+        assertEquals(R.string.error_editar, viewModel.mensaje.value)
+    }
+
+    @Test
     fun getRazas_exitoso_publicaLaListaDeRazas() = runTest(dispatcher) {
         val razas = mutableListOf(Raza("akita", "akita"), Raza("boston bulldog", "bulldog/boston"))
         whenever(citaRepository.getRazas()).thenReturn(razas)

@@ -15,6 +15,7 @@ import com.dogapp.R
 import com.dogapp.databinding.FragmentEditCitaBinding
 import com.dogapp.model.Cita
 import com.dogapp.model.Raza
+import com.dogapp.utils.ajustarBarras
 import com.dogapp.viewmodel.CitaViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -47,6 +48,7 @@ class EditCitaFragment : Fragment() {
     }
 
     private fun controladores() {
+        ajustarBarras(binding.root, binding.header, binding.scrollFormulario)
         binding.etRaza.threshold = 2
         binding.btnAtras.setOnClickListener {
             findNavController().popBackStack()
