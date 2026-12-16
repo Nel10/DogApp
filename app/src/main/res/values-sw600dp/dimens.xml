@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <dimen name="login_title_size">64sp</dimen>
-    <dimen name="login_title_overlap">-64dp</dimen>
+    <dimen name="login_title_overlap">-16dp</dimen>
     <dimen name="login_dog_max_width">420dp</dimen>
 </resources>
