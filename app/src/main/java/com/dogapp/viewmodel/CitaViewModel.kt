@@ -1,19 +1,19 @@
 package com.dogapp.viewmodel
 
-import android.app.Application
-import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.dogapp.R
 import com.dogapp.model.Cita
 import com.dogapp.model.Raza
 import com.dogapp.repository.CitaRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class CitaViewModel(application: Application) : AndroidViewModel(application) {
-    val context = getApplication<Application>()
-    private val citaRepository = CitaRepository(context)
+@HiltViewModel
+class CitaViewModel @Inject constructor(private val citaRepository: CitaRepository) : ViewModel() {
 
     private val _listCitas = MutableLiveData<MutableList<Cita>>()
     val listCitas: LiveData<MutableList<Cita>> get() = _listCitas
@@ -27,26 +27,14 @@ class CitaViewModel(application: Application) : AndroidViewModel(application) {
     private val _citaGuardada = MutableLiveData<Boolean>()
     val citaGuardada: LiveData<Boolean> get() = _citaGuardada
 
-    private val _mensaje = MutableLiveData<String>()
-    val mensaje: LiveData<String> get() = _mensaje
+    private val _mensaje = MutableLiveData<Int>()
+    val mensaje: LiveData<Int> get() = _mensaje
 
     private val _citaEliminada = MutableLiveData<Boolean>()
     val citaEliminada: LiveData<Boolean> get() = _citaEliminada
 
     private val _citaActualizada = MutableLiveData<Boolean>()
     val citaActualizada: LiveData<Boolean> get() = _citaActualizada
-
-    fun saveCita(cita: Cita) {
-        viewModelScope.launch {
-            _progressState.value = true
-            try {
-                citaRepository.saveCita(cita)
-                _progressState.value = false
-            } catch (e: Exception) {
-                _progressState.value = false
-            }
-        }
-    }
 
     fun getListCitas() {
         viewModelScope.launch {
@@ -56,30 +44,8 @@ class CitaViewModel(application: Application) : AndroidViewModel(application) {
                 _progressState.value = false
             } catch (e: Exception) {
                 _progressState.value = false
-            }
-        }
-    }
-
-    fun deleteCita(cita: Cita) {
-        viewModelScope.launch {
-            _progressState.value = true
-            try {
-                citaRepository.deleteCita(cita)
-                _progressState.value = false
-            } catch (e: Exception) {
-                _progressState.value = false
-            }
-        }
-    }
-
-    fun updateCita(cita: Cita) {
-        viewModelScope.launch {
-            _progressState.value = true
-            try {
-                citaRepository.updateCita(cita)
-                _progressState.value = false
-            } catch (e: Exception) {
-                _progressState.value = false
+                _mensaje.value = 0
+                _mensaje.value = R.string.error_listar
             }
         }
     }
@@ -106,8 +72,8 @@ class CitaViewModel(application: Application) : AndroidViewModel(application) {
                 _citaGuardada.value = true
             } catch (e: Exception) {
                 _progressState.value = false
-                _mensaje.value = ""
-                _mensaje.value = context.getString(R.string.error_guardar)
+                _mensaje.value = 0
+                _mensaje.value = R.string.error_guardar
             }
         }
     }
@@ -121,8 +87,8 @@ class CitaViewModel(application: Application) : AndroidViewModel(application) {
                 _citaEliminada.value = true
             } catch (e: Exception) {
                 _progressState.value = false
-                _mensaje.value = ""
-                _mensaje.value = context.getString(R.string.error_eliminar)
+                _mensaje.value = 0
+                _mensaje.value = R.string.error_eliminar
             }
         }
     }
@@ -137,8 +103,8 @@ class CitaViewModel(application: Application) : AndroidViewModel(application) {
                 _citaActualizada.value = true
             } catch (e: Exception) {
                 _progressState.value = false
-                _mensaje.value = ""
-                _mensaje.value = context.getString(R.string.error_editar)
+                _mensaje.value = 0
+                _mensaje.value = R.string.error_editar
             }
         }
     }

@@ -13,3 +13,11 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+.cursor/
+PLAN_CURSOR_FIREBASE.md
+/.idea/compiler.xml
+/.idea/deploymentTargetSelector.xml
+/.idea/deviceManager.xml
+/.idea/markdown.xml
+/.idea/vcs.xml

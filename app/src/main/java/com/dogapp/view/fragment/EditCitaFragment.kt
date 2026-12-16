@@ -15,8 +15,11 @@ import com.dogapp.R
 import com.dogapp.databinding.FragmentEditCitaBinding
 import com.dogapp.model.Cita
 import com.dogapp.model.Raza
+import com.dogapp.utils.ajustarBarras
 import com.dogapp.viewmodel.CitaViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class EditCitaFragment : Fragment() {
     private lateinit var binding: FragmentEditCitaBinding
     private val citaViewModel: CitaViewModel by viewModels()
@@ -45,6 +48,7 @@ class EditCitaFragment : Fragment() {
     }
 
     private fun controladores() {
+        ajustarBarras(binding.root, binding.header, binding.scrollFormulario)
         binding.etRaza.threshold = 2
         binding.btnAtras.setOnClickListener {
             findNavController().popBackStack()
@@ -127,15 +131,20 @@ class EditCitaFragment : Fragment() {
     private fun observerCitaActualizada() {
         citaViewModel.citaActualizada.observe(viewLifecycleOwner) { actualizada ->
             if (actualizada) {
-                findNavController().popBackStack(R.id.homeFragment, false)
+                binding.cvConfirmacion.isVisible = true
+                binding.cvConfirmacion.postDelayed({
+                    if (isAdded) {
+                        findNavController().popBackStack(R.id.homeFragment, false)
+                    }
+                }, 900)
             }
         }
     }
 
     private fun observerMensaje() {
         citaViewModel.mensaje.observe(viewLifecycleOwner) { mensaje ->
-            if (mensaje.isNotEmpty()) {
-                Toast.makeText(context, mensaje, Toast.LENGTH_SHORT).show()
+            if (mensaje != 0) {
+                Toast.makeText(context, getString(mensaje), Toast.LENGTH_SHORT).show()
                 actualizarEstadoBoton()
             }
         }

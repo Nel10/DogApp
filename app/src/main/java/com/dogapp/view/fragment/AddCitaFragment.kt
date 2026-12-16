@@ -15,8 +15,11 @@ import com.dogapp.R
 import com.dogapp.databinding.FragmentAddCitaBinding
 import com.dogapp.model.Cita
 import com.dogapp.model.Raza
+import com.dogapp.utils.ajustarBarras
 import com.dogapp.viewmodel.CitaViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class AddCitaFragment : Fragment() {
     private lateinit var binding: FragmentAddCitaBinding
     private val citaViewModel: CitaViewModel by viewModels()
@@ -38,6 +41,7 @@ class AddCitaFragment : Fragment() {
     }
 
     private fun controladores() {
+        ajustarBarras(binding.root, binding.header, binding.scrollFormulario)
         val sintomas = resources.getStringArray(R.array.sintomas_lista).toList()
         val adapterSintomas = ArrayAdapter(
             requireContext(),
@@ -121,15 +125,20 @@ class AddCitaFragment : Fragment() {
     private fun observerCitaGuardada() {
         citaViewModel.citaGuardada.observe(viewLifecycleOwner) { guardada ->
             if (guardada) {
-                findNavController().popBackStack()
+                binding.cvConfirmacion.isVisible = true
+                binding.cvConfirmacion.postDelayed({
+                    if (isAdded) {
+                        findNavController().popBackStack()
+                    }
+                }, 900)
             }
         }
     }
 
     private fun observerMensaje() {
         citaViewModel.mensaje.observe(viewLifecycleOwner) { mensaje ->
-            if (mensaje.isNotEmpty()) {
-                Toast.makeText(context, mensaje, Toast.LENGTH_SHORT).show()
+            if (mensaje != 0) {
+                Toast.makeText(context, getString(mensaje), Toast.LENGTH_SHORT).show()
                 binding.btnGuardarCita.isEnabled = true
             }
         }

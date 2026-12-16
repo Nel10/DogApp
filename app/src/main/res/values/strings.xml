@@ -8,6 +8,9 @@
     <string name="hint_nombre_propietario">Nombre del Propietario</string>
     <string name="hint_telefono">Teléfono</string>
     <string name="guardar_cita">Guardar Cita</string>
+    <string name="cita_guardada">Cita guardada</string>
+    <string name="cita_eliminada">Cita eliminada</string>
+    <string name="cita_editada">Cita editada</string>
     <string name="selecciona_sintoma">Selecciona un síntoma</string>
     <string name="selecciona_raza">Selecciona una raza de la lista</string>
     <string name="atras">Volver</string>
@@ -15,8 +18,12 @@
     <string name="error_razas">No se pudieron cargar las razas</string>
     <string name="editar_cita">Editar Cita</string>
     <string name="eliminar_cita">Eliminar cita</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="confirmar_eliminar">¿Seguro que deseas eliminar esta cita?</string>
     <string name="propietario_valor">Propietario: %1$s</string>
     <string name="telefono_valor">Teléfono: %1$s</string>
+    <string name="error_listar">No se pudieron cargar las citas</string>
     <string name="error_editar">No se pudo editar la cita</string>
     <string name="error_eliminar">No se pudo eliminar la cita</string>
     <string-array name="sintomas_lista">
@@ -31,12 +38,10 @@
     <string name="agregar_cita">Agregar cita</string>
     <string name="imagen_mascota">Foto de la mascota</string>
     <string name="dog_head_content_description">Cabeza de un perro</string>
-    <string name="fingerprint_content_description">Huella digital. Toca para ingresar</string>
-    <string name="biometric_title">Autenticación con Biometría</string>
-    <string name="biometric_subtitle">Ingrese su huella digital</string>
-    <string name="biometric_negative">Cancelar</string>
-    <string name="biometric_none_enrolled">No hay una huella digital registrada en este dispositivo</string>
-    <string name="biometric_no_hardware">Este dispositivo no tiene sensor de huella digital</string>
-    <string name="biometric_hw_unavailable">El sensor de huella no está disponible en este momento</string>
-    <string name="biometric_unavailable">No se pudo iniciar la autenticación con huella digital</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="login">Login</string>
+    <string name="registrate">Regístrate</string>
+    <string name="login_incorrecto">Login incorrecto</string>
+    <string name="error_registro">Error en el registro</string>
 </resources>
